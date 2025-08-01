@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambient TV Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/feather-icons@4.29.0/dist/feather.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Backdrop with photo and scrim -->
+    <div class="backdrop">
+        <div class="backdrop-image"></div>
+    </div>
+
+    <!-- Navigation Rail -->
+    <nav class="nav-rail">
+        <div class="nav-item active">
+            <i data-feather="home"></i>
+        </div>
+        <div class="nav-item">
+            <i data-feather="tv"></i>
+        </div>
+        <div class="nav-item">
+            <i data-feather="music"></i>
+        </div>
+        <div class="nav-item">
+            <i data-feather="settings"></i>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- HUD (Clock & Weather) -->
+        <div class="hud">
+            <div class="clock">
+                <span class="time" id="clock">12:34</span>
+                <div class="date" id="date">Monday, March 18</div>
+            </div>
+            <div class="weather">
+                <div class="weather-icon">☀️</div>
+                <span class="temperature">72°</span>
+            </div>
+        </div>
+
+        <!-- Carousel Section -->
+        <section class="carousel-section">
+            <h2 class="shelf-heading" id="shelf-heading">Today</h2>
+            
+            <div class="carousel-container">
+                <div class="carousel-shelf" id="carousel">
+                    <!-- Netflix-Style Hero Layout -->
+                    <div class="hero-container">
+                        <!-- Hero Card -->
+                        <div class="hero-card">
+                            <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1601297183305-6df142704ea2?w=1200&h=600&fit=crop&crop=entropy')"></div>
+                            <div class="card-overlay"></div>
+                            <div class="content-badge live">LIVE</div>
+                            <div class="card-content">
+                                <h3 class="card-title">San Francisco</h3>
+                                <p class="card-meta">72°F Sunny • Perfect Day</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Sub Cards Row -->
+                        <div class="sub-cards-container">
+                            <div class="sub-card">
+                                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&h=400&fit=crop&crop=entropy')"></div>
+                                <div class="card-overlay"></div>
+                                <div class="content-badge updated">UPDATED</div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Commute</h3>
+                                    <p class="card-meta">23 min • Light Traffic</p>
+                                </div>
+                            </div>
+                            <div class="sub-card">
+                                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop&crop=entropy')"></div>
+                                <div class="card-overlay"></div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Meeting</h3>
+                                    <p class="card-meta">Team Standup • 10:00 AM</p>
+                                </div>
+                            </div>
+                            <div class="sub-card">
+                                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&h=400&fit=crop&crop=entropy')"></div>
+                                <div class="card-overlay"></div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Home</h3>
+                                    <p class="card-meta">71°F • Auto Mode</p>
+                                </div>
+                            </div>
+                            <div class="sub-card">
+                                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop&crop=entropy')"></div>
+                                <div class="card-overlay"></div>
+                                <div class="content-badge new">NEW MIX</div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Daily Mix</h3>
+                                    <p class="card-meta">32 songs • Spotify</p>
+                                </div>
+                            </div>
+                            <div class="sub-card">
+                                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&h=400&fit=crop&crop=entropy')"></div>
+                                <div class="card-overlay"></div>
+                                <div class="content-badge breaking">BREAKING</div>
+                                <div class="card-content">
+                                    <h3 class="card-title">Markets</h3>
+                                    <p class="card-meta">NASDAQ +3.2% • Tech Rally</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- More Weather -->
+                    <div class="card-section" data-category="More Weather">
+                        <div class="card">
+                            <div class="card-image weather-tomorrow">
+                                <div class="weather-chart">
+                                    <div class="bar" style="height: 60%"></div>
+                                    <div class="bar" style="height: 40%"></div>
+                                    <div class="bar" style="height: 80%"></div>
+                                    <div class="bar" style="height: 65%"></div>
+                                </div>
+                                <div class="weather-label">5-DAY</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Week Forecast</h3>
+                                <p class="card-meta">Rain Thursday • Clear weekend</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-image air-quality">
+                                <div class="aqi-circle">
+                                    <div class="aqi-number">42</div>
+                                    <div class="aqi-label">AQI</div>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Air Quality</h3>
+                                <p class="card-meta">Good • Safe for outdoor activities</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- More Commute -->
+                    <div class="card-section" data-category="More Commute">
+                        <div class="card">
+                            <div class="card-image metro-card">
+                                <div class="metro-line">
+                                    <div class="line-indicator"></div>
+                                    <div class="station-dots">
+                                        <div class="dot active"></div>
+                                        <div class="dot"></div>
+                                        <div class="dot"></div>
+                                        <div class="dot"></div>
+                                    </div>
+                                </div>
+                                <div class="metro-time">8 min</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Metro Red Line</h3>
+                                <p class="card-meta">On time • Downtown direction</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-image flight-card">
+                                <div class="flight-number">AA1234</div>
+                                <div class="flight-route">SFO → LAX</div>
+                                <div class="flight-status on-time">ON TIME</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Your Flight</h3>
+                                <p class="card-meta">Gate B12 • Boarding 3:45 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- More Sports -->
+                    <div class="card-section" data-category="More Sports">
+                        <div class="card">
+                            <div class="card-image game-tonight">
+                                <div class="game-matchup">
+                                    <div class="team">LAL</div>
+                                    <div class="vs">VS</div>
+                                    <div class="team">GSW</div>
+                                </div>
+                                <div class="game-time">8:00 PM</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Lakers vs Warriors</h3>
+                                <p class="card-meta">Tonight • ESPN • Chase Center</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-image soccer-score">
+                                <div class="score-line">
+                                    <span class="team-name">ARSENAL</span>
+                                    <span class="score">2</span>
+                                </div>
+                                <div class="score-line">
+                                    <span class="team-name">CHELSEA</span>
+                                    <span class="score">1</span>
+                                </div>
+                                <div class="match-status">FINAL</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Premier League</h3>
+                                <p class="card-meta">Emirates Stadium • Match recap</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-image team-schedule">
+                                <div class="team-logo">SF</div>
+                                <div class="next-game">
+                                    <div class="opponent">vs DAL</div>
+                                    <div class="game-date">SUN 1:00</div>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">49ers Schedule</h3>
+                                <p class="card-meta">Week 8 • Levi's Stadium</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- More News -->
+                    <div class="card-section" data-category="More News">
+                        <div class="card">
+                            <div class="card-image world-news">
+                                <div class="globe-graphic">
+                                    <div class="continent"></div>
+                                    <div class="continent"></div>
+                                    <div class="continent"></div>
+                                </div>
+                                <div class="world-headline">Climate Summit Agreement</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">World News</h3>
+                                <p class="card-meta">195 countries commit to new targets</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-image business-news">
+                                <div class="market-chart">
+                                    <div class="chart-line">
+                                        <div class="point up"></div>
+                                        <div class="point up"></div>
+                                        <div class="point down"></div>
+                                        <div class="point up"></div>
+                                        <div class="point up"></div>
+                                    </div>
+                                </div>
+                                <div class="market-change">+2.3%</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Markets</h3>
+                                <p class="card-meta">S&P 500 closes at record high</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- More Entertainment -->
+                    <div class="card-section" data-category="More Entertainment">
+                        <div class="card">
+                            <div class="card-image tv-show">
+                                <div class="show-time">11:00 PM</div>
+                                <div class="show-network">COMEDY CENTRAL</div>
+                                <div class="show-type">LIVE</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">The Daily Show</h3>
+                                <p class="card-meta">Political satire • Trevor Noah</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-image movie-night">
+                                <div class="movie-title">DUNE</div>
+                                <div class="movie-rating">
+                                    <div class="star"></div>
+                                    <div class="star"></div>
+                                    <div class="star"></div>
+                                    <div class="star"></div>
+                                    <div class="star dim"></div>
+                                </div>
+                                <div class="movie-duration">155 min</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Movie Night</h3>
+                                <p class="card-meta">HBO Max • Sci-Fi Epic • 9:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-image new-episodes">
+                                <div class="episode-count">3</div>
+                                <div class="episode-label">NEW EPISODES</div>
+                                <div class="episode-shows">House of Dragons, Ted Lasso, Succession</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">New Episodes</h3>
+                                <p class="card-meta">Ready to watch • Auto-recorded</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- More Smart Home -->
+                    <div class="card-section" data-category="More Smart Home">
+                        <div class="card">
+                            <div class="card-image home-status">
+                                <div class="home-icon">
+                                    <div class="house-shape"></div>
+                                    <div class="status-dots">
+                                        <div class="dot secure"></div>
+                                        <div class="dot secure"></div>
+                                        <div class="dot off"></div>
+                                    </div>
+                                </div>
+                                <div class="status-text">ALL SECURE</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Home Status</h3>
+                                <p class="card-meta">2 lights on • System armed</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-image security-status">
+                                <div class="security-badge">
+                                    <div class="shield-icon"></div>
+                                    <div class="security-level">ARMED</div>
+                                </div>
+                                <div class="zone-status">All zones clear</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Security System</h3>
+                                <p class="card-meta">Last check: 2 min ago • No alerts</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- More Calendar -->
+                    <div class="card-section" data-category="More Calendar">
+                        <div class="card">
+                            <div class="card-image reminder-card">
+                                <div class="reminder-icon">!</div>
+                                <div class="reminder-time">TOMORROW 2:00 PM</div>
+                                <div class="reminder-type">APPOINTMENT</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Dentist Appointment</h3>
+                                <p class="card-meta">Dr. Smith • 123 Oak Street</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-image upcoming-event">
+                                <div class="event-date">
+                                    <div class="month">MAR</div>
+                                    <div class="day">23</div>
+                                </div>
+                                <div class="event-type">BIRTHDAY</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Sarah's Birthday</h3>
+                                <p class="card-meta">Saturday • Gift reminder set</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="script.js"></script>
+</body>
+</html> 
